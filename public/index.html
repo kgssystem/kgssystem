@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noriu tango — nemokamos tango pamokos VU studentams</title>
+  <meta name="description" content="Nemokamos argentinietiško tango pamokos VU studentams. Trečiadieniais 18:00–19:30, Saulėtekyje, VU Teisės fakulteto „Jaunimėlio“ salėje.">
+  <meta name="theme-color" content="#9b7be2">
+  <meta property="og:title" content="Noriu tango — nemokamos tango pamokos VU studentams">
+  <meta property="og:description" content="Trečiadieniais 18:00–19:30, VU Teisės fakultete. Nereikia nei poros, nei patirties.">
+  <meta property="og:image" content="img/plakatas-1.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f2601a'/%3E%3Ctext x='16' y='25' font-family='Arial Narrow,Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%23121212'%3ET%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Oswald:wght@500;700&display=swap">
+  <link rel="preload" as="image" href="img/pora-1.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-purple">
+<script>
+  /* Restore saved colour before first paint */
+  try { if (localStorage.getItem("theme") === "black") document.body.classList.remove("theme-purple"); } catch (e) {}
+</script>
+
+<header class="site-header">
+  <a class="logo" href="#top" aria-label="Noriu tango — į pradžią">Noriu<span>tango</span></a>
+  <nav aria-label="Pagrindinė navigacija">
+    <ul>
+      <li><a href="#apie">Apie</a></li>
+      <li><a href="#kada">Kada ir kur</a></li>
+      <li><a href="#galerija">Galerija</a></li>
+      <li><a href="#duk">DUK</a></li>
+    </ul>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Keisti fono spalvą">
+    <span class="theme-toggle__swatch" aria-hidden="true"></span>
+    <span class="theme-toggle__label">Spalva</span>
+  </button>
+</header>
+<script>
+  (function () {
+    var body = document.body;
+    var btn = document.querySelector(".theme-toggle");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function sync() {
+      var purple = body.classList.contains("theme-purple");
+      btn.setAttribute("aria-pressed", String(purple));
+      btn.title = purple ? "Perjungti į juodą foną" : "Perjungti į violetinį foną";
+      meta.content = purple ? "#9b7be2" : "#121212";
+    }
+    btn.addEventListener("click", function () {
+      var purple = body.classList.toggle("theme-purple");
+      try { localStorage.setItem("theme", purple ? "purple" : "black"); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__headline paper tear-a">
+      <h1 id="hero-title">Nemokamos argentinietiško tango pamokos <span class="nowrap">VU studentams</span></h1>
+    </div>
+
+    <figure class="hero__photo cutout">
+      <img src="img/pora-1.webp" width="580" height="750" alt="Tango šokanti pora apsikabinusi artimame laikyme" fetchpriority="high" decoding="async">
+    </figure>
+
+    <div class="hero__place scrap scrap--orange tear-b">
+      <p>Saulėtekyje<br>VU Teisės fakultete<br>„Jaunimėlio“ salėje</p>
+    </div>
+
+    <div class="hero__day scrap scrap--purple tear-c">
+      <p>Trečiadieniais</p>
+    </div>
+
+    <div class="hero__time ticket">
+      <p><time datetime="18:00">18:00</time>–<time datetime="19:30">19:30</time></p>
+    </div>
+
+    <a class="hero__cta btn" href="#kada">Kaip ateiti? <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <!-- APIE -->
+  <section id="apie" class="section about paper-band" aria-labelledby="apie-title">
+    <div class="wrap">
+      <h2 id="apie-title" class="section-title">Ateik toks, koks esi</h2>
+      <p class="lead">Argentinietiškas tango — tai ne varžybų šokis su rožėmis dantyse. Tai improvizacija, klausymasis ir pokalbis be žodžių. Mokomės nuo nulio, ramiu tempu ir be spaudimo.</p>
+
+      <ul class="facts">
+        <li class="fact scrap scrap--orange tear-a">
+          <h3>Nereikia poros</h3>
+          <p>Dauguma ateina vieni. Per pamoką keičiamės partneriais, tad susipažinsi su visais.</p>
+        </li>
+        <li class="fact scrap scrap--purple tear-b">
+          <h3>Nereikia patirties</h3>
+          <p>Pradedame nuo pagrindų: kaip stovėti, kaip eiti, kaip jausti partnerį.</p>
+        </li>
+        <li class="fact scrap scrap--black tear-c">
+          <h3>Nieko nekainuoja</h3>
+          <p>Pamokos VU studentams nemokamos. Tiesiog ateik.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- KADA IR KUR -->
+  <section id="kada" class="section when" aria-labelledby="kada-title">
+    <div class="wrap when__grid">
+      <div>
+        <h2 id="kada-title" class="section-title section-title--light">Kada ir kur</h2>
+        <dl class="info">
+          <div class="info__row">
+            <dt>Kada</dt>
+            <dd>Kiekvieną trečiadienį<br><strong>18:00–19:30</strong></dd>
+          </div>
+          <div class="info__row">
+            <dt>Kur</dt>
+            <dd>VU Teisės fakultetas, Saulėtekyje<br><strong>„Jaunimėlio“ salė</strong></dd>
+          </div>
+          <div class="info__row">
+            <dt>Kiek</dt>
+            <dd><strong>0 €</strong> VU studentams</dd>
+          </div>
+          <div class="info__row">
+            <dt>Ką turėti</dt>
+            <dd>Patogius drabužius ir batus slidžiu padu</dd>
+          </div>
+        </dl>
+        <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=VU+Teis%C4%97s+fakultetas+Saul%C4%97tekio+al.+9+Vilnius" target="_blank" rel="noopener">Atidaryti žemėlapyje <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <figure class="when__photo cutout cutout--tilt">
+        <img src="img/pora-2.webp" width="475" height="1000" alt="Pora šoka tango: mergina žiūri per partnerio petį" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <!-- GALERIJA -->
+  <section id="galerija" class="section gallery paper-band" aria-labelledby="galerija-title">
+    <div class="wrap">
+      <h2 id="galerija-title" class="section-title">Galerija</h2>
+      <p class="lead">Akimirkos iš pamokų ir mūsų plakatai. Paspausk plakatą, kad pamatytum visą.</p>
+
+      <ul class="collage">
+        <li class="collage__item collage__item--a cutout">
+          <img src="img/pora-2-close.webp" width="440" height="440" alt="Artimas tango apkabinimas" loading="lazy" decoding="async">
+        </li>
+        <li class="collage__item collage__item--b">
+          <button class="poster-btn" popovertarget="poster-1" aria-label="Didinti plakatą nr. 1">
+            <img src="img/plakatas-1.webp" width="700" height="991" alt="Plakatas: nemokamos argentinietiško tango pamokos VU studentams, trečiadieniais 18:00–19:30" loading="lazy" decoding="async">
+          </button>
+        </li>
+        <li class="collage__item collage__item--c scrap scrap--orange tear-b">
+          <p class="quote">„Tango — tai liūdna mintis, kurią galima šokti.“</p>
+          <p class="quote__by">— Enrique Santos Discépolo</p>
+        </li>
+        <li class="collage__item collage__item--d">
+          <button class="poster-btn" popovertarget="poster-2" aria-label="Didinti plakatą nr. 2">
+            <img src="img/plakatas-2.webp" width="700" height="991" alt="Plakatas su kita tango pora: pamokos trečiadieniais 18:00–19:30" loading="lazy" decoding="async">
+          </button>
+        </li>
+        <li class="collage__item collage__item--e cutout">
+          <img src="img/pora-1.webp" width="580" height="750" alt="Tango pora artimame laikyme" loading="lazy" decoding="async">
+        </li>
+        <li class="collage__item collage__item--f scrap scrap--purple tear-a">
+          <p class="big-word">Abrazo</p>
+          <p>(isp. apkabinimas) — taip vadinamas tango laikymas.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div id="poster-1" class="lightbox" popover>
+      <img src="img/plakatas-1-full.webp" width="1054" height="1492" alt="Plakatas nr. 1 visu dydžiu" loading="lazy" decoding="async">
+      <button class="lightbox__close" popovertarget="poster-1" popovertargetaction="hide">Uždaryti ✕</button>
+    </div>
+    <div id="poster-2" class="lightbox" popover>
+      <img src="img/plakatas-2-full.webp" width="1054" height="1492" alt="Plakatas nr. 2 visu dydžiu" loading="lazy" decoding="async">
+      <button class="lightbox__close" popovertarget="poster-2" popovertargetaction="hide">Uždaryti ✕</button>
+    </div>
+  </section>
+
+  <!-- DUK -->
+  <section id="duk" class="section faq" aria-labelledby="duk-title">
+    <div class="wrap wrap--narrow">
+      <h2 id="duk-title" class="section-title section-title--light">Dažni klausimai</h2>
+
+      <div class="faq__list">
+        <details name="duk">
+          <summary>Ar reikia ateiti su pora?</summary>
+          <p>Ne. Dauguma ateina vieni, o per pamoką nuolat keičiamės partneriais. Tai net geriau — greičiau išmoksti šokti su skirtingais žmonėmis.</p>
+        </details>
+        <details name="duk">
+          <summary>Niekada nešokau. Ar man tiks?</summary>
+          <p>Taip, pamokos skirtos būtent pradedantiesiems. Nereikia jokios šokio patirties, ritmo jausmo ar ypatingo lankstumo — visko mokomės nuo pradžių.</p>
+        </details>
+        <details name="duk">
+          <summary>Ar tikrai nemokama?</summary>
+          <p>Taip. Pamokos VU studentams yra nemokamos — nereikia pirkti abonemento ar mokėti už pirmą kartą.</p>
+        </details>
+        <details name="duk">
+          <summary>Ar reikia registruotis iš anksto?</summary>
+          <p>Ne, tiesiog ateik trečiadienį 18:00 į „Jaunimėlio“ salę. Geriau atvykti kelias minutes anksčiau, kad spėtum persiauti.</p>
+        </details>
+        <details name="duk">
+          <summary>Ką apsirengti ir apsiauti?</summary>
+          <p>Patogius drabužius, kuriuose gali laisvai judėti. Batai — su slidžiu padu (pvz., odiniu), kad galėtum pasisukti. Sportbačiai su guminiu padu „limpa“ prie grindų, todėl geriau jų vengti. Aukštakulniai visai nebūtini.</p>
+        </details>
+        <details name="duk">
+          <summary>Ar galiu prisijungti vidury semestro?</summary>
+          <p>Gali. Kiekvienoje pamokoje kartojame pagrindus, tad pasivysi greitai. Jei jausies pasimetęs — pasakyk mokytojams, jie padės.</p>
+        </details>
+        <details name="duk">
+          <summary>Kuo argentinietiškas tango skiriasi nuo to, kurį matau per TV?</summary>
+          <p>Pramoginis (sportinis) tango yra choreografuotas ir skirtas scenai. Argentinietiškas tango — socialinis, improvizuotas šokis: nėra iš anksto išmoktų derinių, šokis gimsta iš muzikos ir kontakto su partneriu.</p>
+        </details>
+        <details name="duk">
+          <summary>Nesu VU studentas. Ar galiu ateiti?</summary>
+          <p>Šios pamokos skirtos VU studentams. Jei mokaisi kitur — parašyk mums, papasakosime apie kitas galimybes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__inner">
+    <p class="logo logo--footer">Noriu<span>tango</span></p>
+    <ul class="footer__links">
+      <li><a href="#" rel="noopener">Instagram</a></li>
+      <li><a href="#" rel="noopener">Facebook</a></li>
+      <li><a href="mailto:labas@example.com">labas@example.com</a></li>
+    </ul>
+    <p class="footer__small">Trečiadieniais 18:00–19:30 · VU Teisės fakultetas, Saulėtekis</p>
+  </div>
+</footer>
+
+</body>
+</html>
