@@ -8,8 +8,11 @@
   <meta name="theme-color" content="#9b7be2">
   <meta property="og:title" content="Noriu tango — nemokamos tango pamokos VU studentams">
   <meta property="og:description" content="Trečiadieniais 18:00–19:30, VU Teisės fakultete. Nereikia nei poros, nei patirties.">
-  <meta property="og:image" content="img/plakatas-1.webp">
+  <meta property="og:image" content="https://noriutango.lt/img/plakatas-1.webp">
+  <meta property="og:url" content="https://noriutango.lt/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="lt_LT">
+  <link rel="canonical" href="https://noriutango.lt/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f2601a'/%3E%3Ctext x='16' y='25' font-family='Arial Narrow,Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%23121212'%3ET%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +33,7 @@
     <ul>
       <li><a href="#apie">Apie</a></li>
       <li><a href="#kada">Kada ir kur</a></li>
+      <li><a href="#registracija">Registracija</a></li>
       <li><a href="#galerija">Galerija</a></li>
       <li><a href="#duk">DUK</a></li>
     </ul>
@@ -141,6 +145,58 @@
     </div>
   </section>
 
+  <!-- REGISTRACIJA -->
+  <section id="registracija" class="section signup" aria-labelledby="registracija-title">
+    <div class="wrap wrap--narrow">
+      <h2 id="registracija-title" class="section-title section-title--orange">Registruokis</h2>
+      <p class="lead signup__lead">Nebūtina, bet labai padeda: žinosime, kiek jūsų ateis, ir galėsime parašyti, jei kas pasikeis.</p>
+
+      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate>
+        <div class="field">
+          <label for="f-name">Vardas ir pavardė</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+
+        <div class="field">
+          <label for="f-email">El. paštas</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        </div>
+
+        <div class="field">
+          <label for="f-faculty">Fakultetas ir kursas</label>
+          <input id="f-faculty" name="faculty" type="text" maxlength="100" placeholder="pvz., Teisės f., 2 kursas" required>
+        </div>
+
+        <fieldset class="field field--choices">
+          <legend>Kuria role norėtum šokti?</legend>
+          <label class="choice"><input type="radio" name="role" value="vedantis" required> Vedantis</label>
+          <label class="choice"><input type="radio" name="role" value="sekantis"> Sekantis</label>
+          <label class="choice"><input type="radio" name="role" value="abi"> Abi</label>
+          <label class="choice"><input type="radio" name="role" value="nezinau"> Dar nežinau</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-question">Klausimas ar žinutė <span class="optional">(nebūtina)</span></label>
+          <textarea id="f-question" name="question" rows="4" maxlength="2000"></textarea>
+        </div>
+
+        <!-- Honeypot: hidden from people, bots fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Svetainė</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- Cloudflare Turnstile (site key is public by design; the secret lives in Cloudflare). -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGsJIwc6fnLdJMI4" data-theme="light" data-language="lt"></div>
+
+        <p class="signup__privacy">Tavo duomenis naudosime tik tam, kad susisiektume dėl pamokų, ir niekam neperduosime.</p>
+
+        <button class="btn" type="submit">Siųsti <span aria-hidden="true">→</span></button>
+        <p class="signup__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
   <!-- GALERIJA -->
   <section id="galerija" class="section gallery paper-band" aria-labelledby="galerija-title">
     <div class="wrap">
@@ -205,7 +261,7 @@
         </details>
         <details name="duk">
           <summary>Ar reikia registruotis iš anksto?</summary>
-          <p>Ne, tiesiog ateik trečiadienį 18:00 į „Jaunimėlio“ salę. Geriau atvykti kelias minutes anksčiau, kad spėtum persiauti.</p>
+          <p>Nebūtina — gali tiesiog ateiti trečiadienį 18:00 į „Jaunimėlio“ salę. Bet jei <a href="#registracija">užsiregistruosi</a>, žinosime, kiek jūsų laukti. Geriau atvykti kelias minutes anksčiau, kad spėtum persiauti.</p>
         </details>
         <details name="duk">
           <summary>Ką apsirengti ir apsiauti?</summary>
@@ -235,11 +291,74 @@
     <ul class="footer__links">
       <li><a href="#" rel="noopener">Instagram</a></li>
       <li><a href="#" rel="noopener">Facebook</a></li>
-      <li><a href="mailto:labas@example.com">labas@example.com</a></li>
+      <li><a href="mailto:labas@noriutango.lt">labas@noriutango.lt</a></li>
     </ul>
     <p class="footer__small">Trečiadieniais 18:00–19:30 · VU Teisės fakultetas, Saulėtekis</p>
   </div>
 </footer>
+
+<script>
+  /* Signup form: load Turnstile only when the form is near, then submit without leaving the page.
+     Without JavaScript the form still posts normally and the server answers with a page. */
+  (function () {
+    var form = document.querySelector(".signup__form");
+    if (!form) return;
+    var status = form.querySelector(".signup__status");
+    var button = form.querySelector('button[type="submit"]');
+    var loaded = false;
+
+    function loadTurnstile() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { loadTurnstile(); io.disconnect(); }
+      }, { rootMargin: "600px 0px" });
+      io.observe(form);
+    } else {
+      loadTurnstile();
+    }
+    form.addEventListener("focusin", loadTurnstile, { once: true });
+
+    function show(msg, kind) {
+      status.textContent = msg;
+      status.dataset.kind = kind || "";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      var data = new FormData(form);
+      if (!data.get("cf-turnstile-response")) {
+        show("Palauk akimirką, kol patikrinsime, kad nesi robotas, ir bandyk dar kartą.", "error");
+        return;
+      }
+      button.disabled = true;
+      show("Siunčiama…");
+      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (body) { return { ok: res.ok, body: body }; }); })
+        .then(function (r) {
+          if (r.ok) {
+            form.reset();
+            form.classList.add("is-sent");
+            show("Ačiū! Gavome tavo registraciją. Iki trečiadienio!", "ok");
+          } else {
+            show(r.body.error || "Nepavyko išsiųsti. Bandyk dar kartą.", "error");
+          }
+        })
+        .catch(function () { show("Nepavyko prisijungti. Patikrink internetą ir bandyk dar kartą.", "error"); })
+        .finally(function () {
+          button.disabled = false;
+          if (window.turnstile) window.turnstile.reset();
+        });
+    });
+  })();
+</script>
 
 </body>
 </html>

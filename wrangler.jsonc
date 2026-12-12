@@ -1,0 +1,35 @@
+// Cloudflare Worker config. See SETUP.md for the one-time setup.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "noriutango",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Static site. Only /api/* runs the Worker; every other request is served straight from public/.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Custom domains: Cloudflare creates the DNS records and HTTPS certificates on deploy.
+  "routes": [
+    { "pattern": "noriutango.lt", "custom_domain": true },
+    { "pattern": "www.noriutango.lt", "custom_domain": true }
+  ],
+
+  // Cloudflare Email Service. On the free plan it can only send to verified destination addresses.
+  "send_email": [{ "name": "EMAIL" }],
+
+  "vars": {
+    // Sender shown on the notification emails. Doesn't need a real mailbox, but the domain
+    // must be set up in Email Service → Sending. Replies go to the person who signed up (Reply-To).
+    "MAIL_FROM": "labas@noriutango.lt"
+  },
+
+  // Secrets, kept out of this public repo. Set each once with `npx wrangler secret put <NAME>`:
+  //   TURNSTILE_SECRET  the Turnstile widget's secret key
+  //   MAIL_TO           the inbox that receives signups (a verified destination address)
+
+  "observability": { "enabled": true }
+}

@@ -9,3 +9,7 @@ yarn-error.log*
 .pnp.js
 
 .vscode/*
+# Cloudflare
+.wrangler/
+.dev.vars
+.claude/

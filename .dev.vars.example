@@ -1,0 +1,6 @@
+# Local development only (`npm run dev`). Copy to .dev.vars.
+# Turnstile test secret: always passes, but only with the test site key 1x00000000000000000000AA
+# (or put your real secret here and add "localhost" to the widget's hostnames).
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Emails aren't sent locally; Wrangler prints them instead.
+MAIL_TO=you@example.com
