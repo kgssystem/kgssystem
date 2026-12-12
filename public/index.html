@@ -18,14 +18,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Oswald:wght@500;700&display=swap">
-  <link rel="preload" as="image" href="img/pora-1.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="img/pora-hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="theme-purple">
-<script>
-  /* Restore saved colour before first paint */
-  try { if (localStorage.getItem("theme") === "black") document.body.classList.remove("theme-purple"); } catch (e) {}
-</script>
 
 <header class="site-header">
   <a class="logo" href="#top" aria-label="Noriu tango — į pradžią">Noriu<span>tango</span></a>
@@ -38,30 +34,7 @@
       <li><a href="#duk">DUK</a></li>
     </ul>
   </nav>
-  <button class="theme-toggle" type="button" aria-label="Keisti fono spalvą">
-    <span class="theme-toggle__swatch" aria-hidden="true"></span>
-    <span class="theme-toggle__label">Spalva</span>
-  </button>
 </header>
-<script>
-  (function () {
-    var body = document.body;
-    var btn = document.querySelector(".theme-toggle");
-    var meta = document.querySelector('meta[name="theme-color"]');
-    function sync() {
-      var purple = body.classList.contains("theme-purple");
-      btn.setAttribute("aria-pressed", String(purple));
-      btn.title = purple ? "Perjungti į juodą foną" : "Perjungti į violetinį foną";
-      meta.content = purple ? "#9b7be2" : "#121212";
-    }
-    btn.addEventListener("click", function () {
-      var purple = body.classList.toggle("theme-purple");
-      try { localStorage.setItem("theme", purple ? "purple" : "black"); } catch (e) {}
-      sync();
-    });
-    sync();
-  })();
-</script>
 
 <main id="top">
 
@@ -72,7 +45,7 @@
     </div>
 
     <figure class="hero__photo cutout">
-      <img src="img/pora-1.webp" width="580" height="750" alt="Tango šokanti pora apsikabinusi artimame laikyme" fetchpriority="high" decoding="async">
+      <img src="img/pora-hero.webp" width="834" height="926" alt="Tango pora artimame apkabinime, užsimerkę, kakta prie kaktos" fetchpriority="high" decoding="async">
     </figure>
 
     <div class="hero__place scrap scrap--orange tear-b">
@@ -115,7 +88,7 @@
 
   <!-- KADA IR KUR -->
   <section id="kada" class="section when" aria-labelledby="kada-title">
-    <div class="wrap when__grid">
+    <div class="wrap">
       <div>
         <h2 id="kada-title" class="section-title section-title--light">Kada ir kur</h2>
         <dl class="info">
@@ -138,10 +111,6 @@
         </dl>
         <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&amp;query=VU+Teis%C4%97s+fakultetas+Saul%C4%97tekio+al.+9+Vilnius" target="_blank" rel="noopener">Atidaryti žemėlapyje <span aria-hidden="true">↗</span></a>
       </div>
-
-      <figure class="when__photo cutout cutout--tilt">
-        <img src="img/pora-2.webp" width="475" height="1000" alt="Pora šoka tango: mergina žiūri per partnerio petį" loading="lazy" decoding="async">
-      </figure>
     </div>
   </section>
 
@@ -201,43 +170,26 @@
   <section id="galerija" class="section gallery paper-band" aria-labelledby="galerija-title">
     <div class="wrap">
       <h2 id="galerija-title" class="section-title">Galerija</h2>
-      <p class="lead">Akimirkos iš pamokų ir mūsų plakatai. Paspausk plakatą, kad pamatytum visą.</p>
+      <p class="lead">Akimirkos iš milongų, festivalių ir šokių gatvėje.</p>
 
       <ul class="collage">
         <li class="collage__item collage__item--a cutout">
-          <img src="img/pora-2-close.webp" width="440" height="440" alt="Artimas tango apkabinimas" loading="lazy" decoding="async">
-        </li>
-        <li class="collage__item collage__item--b">
-          <button class="poster-btn" popovertarget="poster-1" aria-label="Didinti plakatą nr. 1">
-            <img src="img/plakatas-1.webp" width="700" height="991" alt="Plakatas: nemokamos argentinietiško tango pamokos VU studentams, trečiadieniais 18:00–19:30" loading="lazy" decoding="async">
-          </button>
-        </li>
-        <li class="collage__item collage__item--c scrap scrap--orange tear-b">
-          <p class="quote">„Tango — tai liūdna mintis, kurią galima šokti.“</p>
-          <p class="quote__by">— Enrique Santos Discépolo</p>
-        </li>
-        <li class="collage__item collage__item--d">
-          <button class="poster-btn" popovertarget="poster-2" aria-label="Didinti plakatą nr. 2">
-            <img src="img/plakatas-2.webp" width="700" height="991" alt="Plakatas su kita tango pora: pamokos trečiadieniais 18:00–19:30" loading="lazy" decoding="async">
-          </button>
+          <img src="img/pora-abrazo.webp" width="799" height="577" alt="Artimas tango apkabinimas prieblandoje" loading="lazy" decoding="async">
         </li>
         <li class="collage__item collage__item--e cutout">
-          <img src="img/pora-1.webp" width="580" height="750" alt="Tango pora artimame laikyme" loading="lazy" decoding="async">
+          <img src="img/pora-sukinys.webp" width="464" height="700" alt="Pora šoka tango miesto aikštėje" loading="lazy" decoding="async">
         </li>
         <li class="collage__item collage__item--f scrap scrap--purple tear-a">
           <p class="big-word">Abrazo</p>
           <p>(isp. apkabinimas) — taip vadinamas tango laikymas.</p>
         </li>
+        <li class="collage__item collage__item--g cutout">
+          <img src="img/pora-akiniai.webp" width="600" height="697" alt="Jauna pora šoka tango prieš žiūrovus aikštėje" loading="lazy" decoding="async">
+        </li>
+        <li class="collage__item collage__item--h cutout">
+          <img src="img/pora-laikrodis.webp" width="637" height="714" alt="Mergina apkabina partnerį šokdama tango" loading="lazy" decoding="async">
+        </li>
       </ul>
-    </div>
-
-    <div id="poster-1" class="lightbox" popover>
-      <img src="img/plakatas-1-full.webp" width="1054" height="1492" alt="Plakatas nr. 1 visu dydžiu" loading="lazy" decoding="async">
-      <button class="lightbox__close" popovertarget="poster-1" popovertargetaction="hide">Uždaryti ✕</button>
-    </div>
-    <div id="poster-2" class="lightbox" popover>
-      <img src="img/plakatas-2-full.webp" width="1054" height="1492" alt="Plakatas nr. 2 visu dydžiu" loading="lazy" decoding="async">
-      <button class="lightbox__close" popovertarget="poster-2" popovertargetaction="hide">Uždaryti ✕</button>
     </div>
   </section>
 

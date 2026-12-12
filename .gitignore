@@ -13,3 +13,8 @@ yarn-error.log*
 .wrangler/
 .dev.vars
 .claude/
+
+# Source media (originals stay local)
+photos/
+brand/
+.DS_Store
