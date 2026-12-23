@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://noriutango.lt/lt</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://noriutango.lt/lt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noriutango.lt/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noriutango.lt/"/>
+  </url>
+  <url>
+    <loc>https://noriutango.lt/en</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://noriutango.lt/lt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noriutango.lt/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noriutango.lt/"/>
+  </url>
+  <url>
+    <loc>https://noriutango.lt/lt/seminar</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://noriutango.lt/lt/seminar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noriutango.lt/en/seminar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noriutango.lt/seminar"/>
+  </url>
+  <url>
+    <loc>https://noriutango.lt/en/seminar</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://noriutango.lt/lt/seminar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noriutango.lt/en/seminar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noriutango.lt/seminar"/>
+  </url>
+</urlset>
