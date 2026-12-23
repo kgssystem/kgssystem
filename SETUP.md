@@ -3,7 +3,8 @@
 The site is one Cloudflare Worker:
 
 - `public/` is the static site, served as is.
-- `worker/index.js` handles `POST /api/signup`. It checks the honeypot and the Turnstile token, validates the fields and emails you the answers.
+- The pages are `public/lt.html` (noriutango.lt/lt) and `public/en.html` (noriutango.lt/en). They share `styles.css` and `site.js`.
+- `worker/index.js` sends visitors of noriutango.lt to `/lt` or `/en`: first by what they chose in the language picker, then by their browser's language. It also handles `POST /api/signup`. It checks the honeypot and the Turnstile token, validates the fields and emails you the answers.
 - `wrangler.jsonc` is the config.
 
 You only do this once. The steps that need your accounts are yours; everything else is already in the code.
@@ -24,7 +25,7 @@ You only do this once. The steps that need your accounts are yours; everything e
 ## 3. Create the Turnstile widget (anti-bot)
 
 1. Dashboard: **Turnstile → Add widget**. Add your domain as hostname (and `localhost` if you want to test with real keys). Mode: **Managed**.
-2. The **site key** is already in `public/index.html` (the `cf-turnstile` element). It's public by design.
+2. The **site key** is already in `public/lt.html` and `public/en.html` (the `cf-turnstile` element). It's public by design.
 3. Keep the **secret key** for step 4. Don't put it in any file.
 
 ## 4. Deploy
@@ -57,7 +58,7 @@ The old GitHub Pages copy has been retired: its workflow is deleted and Pages is
 
 ## Everyday use
 
-- **Change the site:** edit files in `public/`, then run `npm run deploy`.
+- **Change the site:** edit files in `public/` (text changes go in both `lt.html` and `en.html`), then run `npm run deploy`.
 - **Test locally:**
 
   ```bash

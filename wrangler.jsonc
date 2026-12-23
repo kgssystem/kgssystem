@@ -5,11 +5,12 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
 
-  // Static site. Only /api/* runs the Worker; every other request is served straight from public/.
+  // Static site. Only / (picks the language) and /api/* run the Worker; every other request is
+  // served straight from public/, where lt.html answers at /lt and en.html at /en.
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/", "/api/*"]
   },
 
   // Custom domains: Cloudflare creates the DNS records and HTTPS certificates on deploy.
