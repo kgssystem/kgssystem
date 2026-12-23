@@ -4,6 +4,7 @@ The site is one Cloudflare Worker:
 
 - `public/` is the static site, served as is.
 - The pages are `public/lt.html` (noriutango.lt/lt) and `public/en.html` (noriutango.lt/en). They share `styles.css` and `site.js`.
+- `public/lt/seminar.html` and `public/en/seminar.html` are the March 2027 seminar pages (noriutango.lt/lt/seminar and /en/seminar). To share one link for everyone, use noriutango.lt/seminar: it opens in the visitor's language.
 - `worker/index.js` sends visitors of noriutango.lt to `/lt` or `/en`: first by what they chose in the language picker, then by their browser's language. It also handles `POST /api/signup`. It checks the honeypot and the Turnstile token, validates the fields and emails you the answers.
 - `wrangler.jsonc` is the config.
 
@@ -59,6 +60,8 @@ The old GitHub Pages copy has been retired: its workflow is deleted and Pages is
 ## Everyday use
 
 - **Change the site:** edit files in `public/` (text changes go in both `lt.html` and `en.html`), then run `npm run deploy`.
+- **Seminar topics:** replace "Tema netrukus" / "Topic coming soon" in both seminar pages. To show topics in the form and the emails too, change the workshop labels in the form and the `SEMINAR` list in `worker/index.js`.
+- **After the seminar:** delete the block marked `SEMINAR BANNER` in `lt.html` and `en.html`.
 - **Test locally:**
 
   ```bash

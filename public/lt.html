@@ -82,6 +82,19 @@
     <a class="hero__cta btn" href="#kada">Kaip ateiti? <span aria-hidden="true">↓</span></a>
   </section>
 
+  <!-- SEMINAR BANNER: delete this block once the event is over -->
+  <aside class="promo-wrap" aria-label="Artėjantis renginys">
+    <a class="promo scrap scrap--cobalt tear-b" href="/lt/seminar">
+      <img class="promo__photo" src="/img/seminaras-juosta.webp" width="720" height="530" alt="" loading="lazy" decoding="async">
+      <span class="promo__text">
+        <span class="promo__date">Kovo 13–14 d.</span>
+        <span class="promo__title">Intensyvus tango seminaras</span>
+        <span class="promo__names">Martín Vicente ir Ayelén Urrutia</span>
+      </span>
+      <span class="promo__more">Kainos ir registracija <span aria-hidden="true">→</span></span>
+    </a>
+  </aside>
+
   <!-- APIE -->
   <section id="apie" class="section about" aria-labelledby="apie-title">
     <div class="wrap">
@@ -149,7 +162,7 @@
       <h2 id="registracija-title" class="section-title section-title--emerald">Registruokis</h2>
       <p class="lead signup__lead">Nebūtina, bet labai padeda: žinosime, kiek jūsų ateis, ir galėsime parašyti, jei kas pasikeis.</p>
 
-      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate>
+      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate data-pick="Pasirink bent vieną pamoką arba „Dar nežinau“.">
         <input type="hidden" name="lang" value="lt">
 
         <div class="field">
@@ -166,15 +179,15 @@
           <legend>Į kurias pamokas ateisi? <span class="optional">(gali rinktis kelias)</span></legend>
           <div class="class-day">
             <p class="class-day__name" id="class-tr">Trečiadienį <span>Saulėtekyje</span></p>
-            <label class="choice"><input type="checkbox" name="class" value="tr-1800" aria-describedby="class-tr"> 18:00 pradedantiesiems</label>
-            <label class="choice"><input type="checkbox" name="class" value="tr-1930" aria-describedby="class-tr"> 19:30 jau šokantiems</label>
+            <label class="choice"><input type="checkbox" name="class" value="tr-1800" data-set="class" aria-describedby="class-tr"> 18:00 pradedantiesiems</label>
+            <label class="choice"><input type="checkbox" name="class" value="tr-1930" data-set="class" aria-describedby="class-tr"> 19:30 jau šokantiems</label>
           </div>
           <div class="class-day">
             <p class="class-day__name" id="class-kt">Ketvirtadienį <span>Miesto centre, „Tango Place“</span></p>
-            <label class="choice"><input type="checkbox" name="class" value="kt-1800" aria-describedby="class-kt"> 18:00 pradedantiesiems</label>
-            <label class="choice"><input type="checkbox" name="class" value="kt-1930" aria-describedby="class-kt"> 19:30 jau šokantiems</label>
+            <label class="choice"><input type="checkbox" name="class" value="kt-1800" data-set="class" aria-describedby="class-kt"> 18:00 pradedantiesiems</label>
+            <label class="choice"><input type="checkbox" name="class" value="kt-1930" data-set="class" aria-describedby="class-kt"> 19:30 jau šokantiems</label>
           </div>
-          <label class="choice"><input type="checkbox" name="class" value="nezinau"> Dar nežinau</label>
+          <label class="choice"><input type="checkbox" name="class" value="nezinau" data-set="unsure"> Dar nežinau</label>
         </fieldset>
 
         <fieldset class="field field--choices">

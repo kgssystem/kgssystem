@@ -1,8 +1,8 @@
-// Cloudflare Worker: serves the static site from public/, picks the language and handles the signup form.
+// Cloudflare Worker: serves the static site from public/, picks the language and handles the signup forms.
 //
-// GET /
-//   redirects to /lt or /en: the language chosen in the picker (cookie), else the browser's languages.
-//   /lt and /en themselves are static (public/lt.html, public/en.html) and never redirect.
+// GET / and /seminar
+//   redirect to /lt or /en, and /lt/seminar or /en/seminar: the language chosen in the picker (cookie), else the browser's languages.
+//   Those pages themselves are static (public/lt.html, public/lt/seminar.html…) and never redirect.
 //
 // POST /api/signup
 //   1. drops submissions that filled in the hidden honeypot field
@@ -20,7 +20,8 @@ const ROLES = {
   nezinau: "Dar nežinau",
 };
 
-// Keep in sync with the "class" options in public/lt.html and en.html
+// The two signup forms. "options" are the "class" checkboxes: keep them in sync with the pages.
+// A form says which one it is in its hidden "event" field; without one it's the weekly classes.
 const CLASSES = {
   "tr-1800": "Trečiadienį 18:00–19:30 (pradedantiesiems), Saulėtekyje",
   "tr-1930": "Trečiadienį 19:30–21:00 (jau šokantiems), Saulėtekyje",
@@ -29,27 +30,49 @@ const CLASSES = {
   nezinau: "Dar nežinau",
 };
 
+const SEMINAR = {
+  pasas: "Savaitgalio pasas (6 pamokos ir didžioji milonga)",
+  p1: "1 pamoka",
+  p2: "2 pamoka",
+  p3: "3 pamoka",
+  p4: "4 pamoka",
+  p5: "5 pamoka",
+  p6: "6 pamoka",
+  milonga: "Didžioji milonga",
+};
+
+const FORMS = {
+  classes: { path: "", options: CLASSES, title: "Nauja registracija į tango pamokas", subject: "Nauja registracija" },
+  seminar: { path: "/seminar", options: SEMINAR, title: "Nauja registracija į Martín ir Ayelén seminarą", subject: "Seminaro registracija" },
+};
+
 const LANGS = ["lt", "en"];
 
 // Replies to the person signing up, in the language of the page they used.
 // The email to MAIL_TO is always in Lithuanian.
 const TEXT = {
   lt: {
-    sent: "Ačiū! Gavome tavo registraciją. Iki pasimatymo pamokoje!",
+    sent: {
+      classes: "Ačiū! Gavome tavo registraciją. Iki pasimatymo pamokoje!",
+      seminar: "Ačiū! Gavome tavo registraciją. Netrukus parašysime el. paštu.",
+    },
     unreadable: "Nepavyko perskaityti formos.",
     robot: "Nepavyko patvirtinti, kad nesi robotas. Atnaujink puslapį ir bandyk dar kartą.",
     missing: "Nurodyk",
-    fields: { name: "vardą", email: "teisingą el. paštą", classes: "bent vieną pamoką", role: "rolę" },
+    fields: { name: "vardą", email: "teisingą el. paštą", classes: "bent vieną pasirinkimą", role: "rolę" },
     tooLong: "Kai kurie laukeliai per ilgi.",
     failed: "Nepavyko išsiųsti registracijos. Bandyk vėliau arba parašyk mums.",
     page: { ok: "Ačiū!", error: "Oi…", home: "Grįžti į pradžią", form: "Grįžti į formą" },
   },
   en: {
-    sent: "Thank you! We’ve got your registration. See you in class!",
+    sent: {
+      classes: "Thank you! We’ve got your registration. See you in class!",
+      seminar: "Thank you! We’ve got your registration. We’ll email you soon.",
+    },
     unreadable: "We couldn’t read the form.",
     robot: "We couldn’t confirm that you’re not a robot. Refresh the page and try again.",
     missing: "Please add",
-    fields: { name: "your name", email: "a valid email", classes: "at least one class", role: "your role" },
+    fields: { name: "your name", email: "a valid email", classes: "what you’ll come to", role: "your role" },
     tooLong: "Some of the fields are too long.",
     failed: "We couldn’t send your registration. Try again later or email us.",
     page: { ok: "Thank you!", error: "Oops…", home: "Back to the start", form: "Back to the form" },
@@ -62,11 +85,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/") {
+    if (url.pathname === "/" || url.pathname === "/seminar") {
+      const page = url.pathname === "/" ? "" : url.pathname;
       return new Response(null, {
         status: 302,
         headers: {
-          Location: `/${preferredLanguage(request)}${url.search}`,
+          Location: `/${preferredLanguage(request)}${page}${url.search}`,
           "Cache-Control": "private, no-store",
           Vary: "Accept-Language, Cookie",
         },
@@ -112,17 +136,19 @@ async function handleSignup(request, env) {
     form = await request.formData();
   } catch {
     const lang = preferredLanguage(request);
-    return respond(wantsJson, lang, 400, TEXT[lang].unreadable);
+    return respond(wantsJson, lang, "", 400, TEXT[lang].unreadable);
   }
 
   const field = (key) => String(form.get(key) ?? "").trim();
   const lang = LANGS.includes(field("lang")) ? field("lang") : "lt";
   const text = TEXT[lang];
-  const reply = (status, message) => respond(wantsJson, lang, status, message);
+  const event = field("event") === "seminar" ? "seminar" : "classes";
+  const { path, options, title, subject } = FORMS[event];
+  const reply = (status, message) => respond(wantsJson, lang, path, status, message);
 
   // 1. Honeypot: pretend it worked so bots learn nothing
   if (field("website")) {
-    return reply(200, text.sent);
+    return reply(200, text.sent[event]);
   }
 
   // 2. Turnstile
@@ -147,7 +173,7 @@ async function handleSignup(request, env) {
   const problems = [];
   if (!data.name) problems.push(text.fields.name);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) problems.push(text.fields.email);
-  if (!data.classes.length || !data.classes.every((c) => Object.hasOwn(CLASSES, c))) problems.push(text.fields.classes);
+  if (!data.classes.length || !data.classes.every((c) => Object.hasOwn(options, c))) problems.push(text.fields.classes);
   if (!Object.hasOwn(ROLES, data.role)) problems.push(text.fields.role);
   if (problems.length) {
     return reply(400, `${text.missing} ${problems.join(", ")}.`);
@@ -163,11 +189,11 @@ async function handleSignup(request, env) {
   }
   const oneLine = (s) => s.replace(/[\r\n]+/g, " ");
   const mail = [
-    "Nauja registracija į tango pamokas",
+    title,
     "",
     `Vardas:     ${oneLine(data.name)}`,
     `El. paštas: ${data.email}`,
-    `Pamokos:    ${data.classes.map((c) => CLASSES[c]).join("\n            ")}`,
+    `Pasirinko:  ${data.classes.map((c) => options[c]).join("\n            ")}`,
     `Rolė:       ${ROLES[data.role]}`,
     `Kalba:      ${lang === "en" ? "anglų" : "lietuvių"}`,
     "",
@@ -182,7 +208,7 @@ async function handleSignup(request, env) {
       from: env.MAIL_FROM,
       to: env.MAIL_TO,
       replyTo: data.email,
-      subject: `Nauja registracija: ${oneLine(data.name).slice(0, 80)}`,
+      subject: `${subject}: ${oneLine(data.name).slice(0, 80)}`,
       text: mail,
     });
   } catch (error) {
@@ -190,7 +216,7 @@ async function handleSignup(request, env) {
     return reply(502, text.failed);
   }
 
-  return reply(200, text.sent);
+  return reply(200, text.sent[event]);
 }
 
 async function verifyTurnstile(token, ip, secret) {
@@ -218,7 +244,7 @@ async function verifyTurnstile(token, ip, secret) {
   }
 }
 
-function respond(wantsJson, lang, status, message) {
+function respond(wantsJson, lang, path, status, message) {
   const ok = status < 300;
   if (wantsJson) {
     return Response.json(ok ? { ok, message } : { ok, error: message }, { status });
@@ -232,7 +258,7 @@ function respond(wantsJson, lang, status, message) {
 <body><main class="section"><div class="wrap wrap--narrow">
 <h1 class="section-title section-title--emerald">${ok ? page.ok : page.error}</h1>
 <p class="lead">${escapeHtml(message)}</p>
-<p style="margin-top:2rem"><a class="btn" href="/${lang}${ok ? "" : "#registracija"}">${ok ? page.home : page.form}</a></p>
+<p style="margin-top:2rem"><a class="btn" href="/${lang}${path}${ok ? "" : "#registracija"}">${ok ? page.home : page.form}</a></p>
 </div></main></body></html>`;
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }

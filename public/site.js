@@ -1,4 +1,4 @@
-/* Shared by the Lithuanian (lt.html) and English (en.html) pages. */
+/* Shared by all pages: lt.html, en.html and the seminar pages in lt/ and en/. */
 
 /* Language picker: remember the choice, so noriutango.lt opens in it next time (read in worker/index.js),
    and stay on the same section. Without JavaScript the links still switch the language. */
@@ -10,6 +10,23 @@ document.querySelectorAll(".lang a").forEach(function (link) {
   });
 });
 
+/* Videos: nothing loads from YouTube until someone presses play. Without JavaScript it's a normal link. */
+document.querySelectorAll("a[data-video]").forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    var frame = document.createElement("iframe");
+    frame.className = "video";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(link.dataset.video) + "?autoplay=1";
+    frame.title = link.querySelector(".video__name").lastChild.textContent;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    link.replaceWith(frame);
+    frame.focus();
+  });
+});
+
 /* Signup form: load Turnstile only when the form is near, then submit without leaving the page.
    Without JavaScript the form still posts normally and the server answers with a page. */
 (function () {
@@ -18,18 +35,14 @@ document.querySelectorAll(".lang a").forEach(function (link) {
 
   var text = {
     lt: {
-      pickClass: "Pasirink bent vieną pamoką arba „Dar nežinau“.",
       robot: "Palauk akimirką, kol patikrinsime, kad nesi robotas, ir bandyk dar kartą.",
       sending: "Siunčiama…",
-      sent: "Ačiū! Gavome tavo registraciją. Iki pasimatymo pamokoje!",
       failed: "Nepavyko išsiųsti. Bandyk dar kartą.",
       offline: "Nepavyko prisijungti. Patikrink internetą ir bandyk dar kartą."
     },
     en: {
-      pickClass: "Pick at least one class, or “Not sure yet”.",
       robot: "Give us a moment to check that you’re not a robot, then try again.",
       sending: "Sending…",
-      sent: "Thank you! We’ve got your registration. See you in class!",
       failed: "That didn’t send. Please try again.",
       offline: "Couldn’t connect. Check your internet connection and try again."
     }
@@ -62,14 +75,15 @@ document.querySelectorAll(".lang a").forEach(function (link) {
     status.dataset.kind = kind || "";
   }
 
-  // Several classes can be picked, but "not sure yet" stands alone.
+  // Several boxes can be ticked, but not from different sets (data-set): "not sure yet" stands alone,
+  // and a full pass replaces the separate workshops and milonga.
   // Checkbox groups have no built-in "at least one" rule, so the first box carries the error.
   var classes = Array.from(form.querySelectorAll('[name="class"]'));
   classes.forEach(function (box) {
     box.addEventListener("change", function () {
-      if (box.checked) {
+      if (box.checked && box.dataset.set) {
         classes.forEach(function (other) {
-          if (other !== box && (box.value === "nezinau" || other.value === "nezinau")) other.checked = false;
+          if (other.dataset.set && other.dataset.set !== box.dataset.set) other.checked = false;
         });
       }
       classes[0].setCustomValidity("");
@@ -78,7 +92,7 @@ document.querySelectorAll(".lang a").forEach(function (link) {
   });
   function checkClasses() {
     var none = !classes.some(function (box) { return box.checked; });
-    classes[0].setCustomValidity(none ? text.pickClass : "");
+    classes[0].setCustomValidity(none ? form.dataset.pick : "");
     if (none) classes[0].setAttribute("aria-invalid", "true");
   }
 
@@ -99,7 +113,7 @@ document.querySelectorAll(".lang a").forEach(function (link) {
         if (r.ok) {
           form.reset();
           form.classList.add("is-sent");
-          show(text.sent, "ok");
+          show(r.body.message, "ok");
         } else {
           show(r.body.error || text.failed, "error");
         }

@@ -82,6 +82,19 @@
     <a class="hero__cta btn" href="#kada">How to find us <span aria-hidden="true">↓</span></a>
   </section>
 
+  <!-- SEMINAR BANNER: delete this block once the event is over -->
+  <aside class="promo-wrap" aria-label="Upcoming event">
+    <a class="promo scrap scrap--cobalt tear-b" href="/en/seminar">
+      <img class="promo__photo" src="/img/seminaras-juosta.webp" width="720" height="530" alt="" loading="lazy" decoding="async">
+      <span class="promo__text">
+        <span class="promo__date">March 13–14</span>
+        <span class="promo__title">Intensive tango seminar</span>
+        <span class="promo__names">Martín Vicente &amp; Ayelén Urrutia</span>
+      </span>
+      <span class="promo__more">Prices and registration <span aria-hidden="true">→</span></span>
+    </a>
+  </aside>
+
   <!-- ABOUT -->
   <section id="apie" class="section about" aria-labelledby="apie-title">
     <div class="wrap">
@@ -149,7 +162,7 @@
       <h2 id="registracija-title" class="section-title section-title--emerald">Sign up</h2>
       <p class="lead signup__lead">It’s optional but really helps: we’ll know how many of you are coming and can write to you if anything changes.</p>
 
-      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate>
+      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate data-pick="Pick at least one class, or “Not sure yet”.">
         <input type="hidden" name="lang" value="en">
 
         <div class="field">
@@ -166,15 +179,15 @@
           <legend>Which classes will you come to? <span class="optional">(pick as many as you like)</span></legend>
           <div class="class-day">
             <p class="class-day__name" id="class-tr">Wednesday <span>Saulėtekis</span></p>
-            <label class="choice"><input type="checkbox" name="class" value="tr-1800" aria-describedby="class-tr"> 18:00 beginners</label>
-            <label class="choice"><input type="checkbox" name="class" value="tr-1930" aria-describedby="class-tr"> 19:30 improvers and up</label>
+            <label class="choice"><input type="checkbox" name="class" value="tr-1800" data-set="class" aria-describedby="class-tr"> 18:00 beginners</label>
+            <label class="choice"><input type="checkbox" name="class" value="tr-1930" data-set="class" aria-describedby="class-tr"> 19:30 improvers and up</label>
           </div>
           <div class="class-day">
             <p class="class-day__name" id="class-kt">Thursday <span>City centre, Tango Place</span></p>
-            <label class="choice"><input type="checkbox" name="class" value="kt-1800" aria-describedby="class-kt"> 18:00 beginners</label>
-            <label class="choice"><input type="checkbox" name="class" value="kt-1930" aria-describedby="class-kt"> 19:30 improvers and up</label>
+            <label class="choice"><input type="checkbox" name="class" value="kt-1800" data-set="class" aria-describedby="class-kt"> 18:00 beginners</label>
+            <label class="choice"><input type="checkbox" name="class" value="kt-1930" data-set="class" aria-describedby="class-kt"> 19:30 improvers and up</label>
           </div>
-          <label class="choice"><input type="checkbox" name="class" value="nezinau"> Not sure yet</label>
+          <label class="choice"><input type="checkbox" name="class" value="nezinau" data-set="unsure"> Not sure yet</label>
         </fieldset>
 
         <fieldset class="field field--choices">
