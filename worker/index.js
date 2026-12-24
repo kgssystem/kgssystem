@@ -32,13 +32,12 @@ const CLASSES = {
 
 const SEMINAR = {
   pasas: "Savaitgalio pasas (6 pamokos ir didžioji milonga)",
-  p1: "1 pamoka",
-  p2: "2 pamoka",
-  p3: "3 pamoka",
-  p4: "4 pamoka",
-  p5: "5 pamoka",
-  p6: "6 pamoka",
-  milonga: "Didžioji milonga",
+  p1: "1 pamoka: D’Arienzo",
+  p2: "2 pamoka: Di Sarli",
+  p3: "3 pamoka: Troilo",
+  p4: "4 pamoka: Pugliese",
+  p5: "5 pamoka: Milonga Vieja Milonga",
+  p6: "6 pamoka: Tekantis valsas",
 };
 
 const FORMS = {
@@ -59,7 +58,7 @@ const TEXT = {
     unreadable: "Nepavyko perskaityti formos.",
     robot: "Nepavyko patvirtinti, kad nesi robotas. Atnaujink puslapį ir bandyk dar kartą.",
     missing: "Nurodyk",
-    fields: { name: "vardą", email: "teisingą el. paštą", classes: "bent vieną pasirinkimą", role: "rolę" },
+    fields: { name: "vardą", email: "teisingą el. paštą", classes: "bent vieną pasirinkimą", role: "rolę", party: "ar registruojiesi su pora", partnerName: "poros vardą", partnerEmail: "teisingą poros el. paštą" },
     tooLong: "Kai kurie laukeliai per ilgi.",
     failed: "Nepavyko išsiųsti registracijos. Bandyk vėliau arba parašyk mums.",
     page: { ok: "Ačiū!", error: "Oi…", home: "Grįžti į pradžią", form: "Grįžti į formą" },
@@ -72,14 +71,15 @@ const TEXT = {
     unreadable: "We couldn’t read the form.",
     robot: "We couldn’t confirm that you’re not a robot. Refresh the page and try again.",
     missing: "Please add",
-    fields: { name: "your name", email: "a valid email", classes: "what you’ll come to", role: "your role" },
+    fields: { name: "your name", email: "a valid email", classes: "what you’ll come to", role: "your role", party: "whether you’re coming as a couple", partnerName: "your partner’s name", partnerEmail: "a valid email for your partner" },
     tooLong: "Some of the fields are too long.",
     failed: "We couldn’t send your registration. Try again later or email us.",
     page: { ok: "Thank you!", error: "Oops…", home: "Back to the start", form: "Back to the form" },
   },
 };
 
-const LIMITS = { name: 100, email: 200, question: 2000 };
+const LIMITS = { name: 100, email: 200, partnerName: 100, partnerEmail: 200, question: 2000 };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default {
   async fetch(request, env) {
@@ -162,19 +162,28 @@ async function handleSignup(request, env) {
   }
 
   // 3. Validate
+  // Only the seminar form asks about a partner. Couples give both people's details; people coming alone
+  // give their role, so we can look for a match.
+  const party = event === "seminar" ? field("party") : "";
+  const couple = party === "pora";
   const data = {
     name: field("name"),
     email: field("email"),
+    partnerName: couple ? field("partner-name") : "",
+    partnerEmail: couple ? field("partner-email") : "",
     classes: [...new Set(form.getAll("class").map(String))],
     role: field("role"),
     question: field("question"),
   };
 
   const problems = [];
+  if (event === "seminar" && !["pora", "vienas"].includes(party)) problems.push(text.fields.party);
   if (!data.name) problems.push(text.fields.name);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) problems.push(text.fields.email);
+  if (!EMAIL.test(data.email)) problems.push(text.fields.email);
+  if (couple && !data.partnerName) problems.push(text.fields.partnerName);
+  if (couple && !EMAIL.test(data.partnerEmail)) problems.push(text.fields.partnerEmail);
   if (!data.classes.length || !data.classes.every((c) => Object.hasOwn(options, c))) problems.push(text.fields.classes);
-  if (!Object.hasOwn(ROLES, data.role)) problems.push(text.fields.role);
+  if (!couple && !Object.hasOwn(ROLES, data.role)) problems.push(text.fields.role);
   if (problems.length) {
     return reply(400, `${text.missing} ${problems.join(", ")}.`);
   }
@@ -188,19 +197,36 @@ async function handleSignup(request, env) {
     return reply(500, text.failed);
   }
   const oneLine = (s) => s.replace(/[\r\n]+/g, " ");
+  const people = couple
+    ? [
+        "Registruojasi: su pora",
+        "",
+        `1. ${oneLine(data.name)}, ${data.email}`,
+        `2. ${oneLine(data.partnerName)}, ${data.partnerEmail}`,
+        "",
+      ]
+    : [
+        ...(party ? ["Registruojasi: be poros, reikia surasti porą", ""] : []),
+        `Vardas:     ${oneLine(data.name)}`,
+        `El. paštas: ${data.email}`,
+        `Rolė:       ${ROLES[data.role]}`,
+      ];
+  const who = couple
+    ? `${oneLine(data.name).slice(0, 60)} ir ${oneLine(data.partnerName).slice(0, 60)}`
+    : oneLine(data.name).slice(0, 80) + (party ? " (be poros)" : "");
   const mail = [
     title,
     "",
-    `Vardas:     ${oneLine(data.name)}`,
-    `El. paštas: ${data.email}`,
+    ...people,
     `Pasirinko:  ${data.classes.map((c) => options[c]).join("\n            ")}`,
-    `Rolė:       ${ROLES[data.role]}`,
     `Kalba:      ${lang === "en" ? "anglų" : "lietuvių"}`,
     "",
     "Klausimas / žinutė:",
     data.question || "—",
     "",
-    "Atsakyk į šį laišką, ir atsakymas nueis registruotam žmogui.",
+    couple
+      ? "Atsakyk į šį laišką, ir atsakymas nueis tik pirmam žmogui. Antro žmogaus adresą pridėk prie gavėjų."
+      : "Atsakyk į šį laišką, ir atsakymas nueis registruotam žmogui.",
   ].join("\n");
 
   try {
@@ -208,7 +234,7 @@ async function handleSignup(request, env) {
       from: env.MAIL_FROM,
       to: env.MAIL_TO,
       replyTo: data.email,
-      subject: `${subject}: ${oneLine(data.name).slice(0, 80)}`,
+      subject: `${subject}: ${who}`,
       text: mail,
     });
   } catch (error) {

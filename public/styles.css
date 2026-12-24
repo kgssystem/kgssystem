@@ -578,19 +578,21 @@ iframe.video { padding: 0; background: var(--black); }
 .video:hover .video__play { transform: scale(1.1); }
 .videos__note { margin-top: .75rem; font-size: .9rem; opacity: .75; }
 
-.workshops { display: grid; gap: 1.25rem; margin: 2.25rem 0 0; padding: 0; list-style: none; }
+.workshop-group { margin-top: 2.5rem; }
+.workshop-group__title { font: 400 clamp(1.8rem, 5vw, 2.4rem)/1.05 var(--font-display); text-wrap: balance; }
+.workshop-group__words { margin-top: .3rem; font: 500 1.1rem/1.4 var(--font-label); color: var(--cobalt); }
+.workshops { display: grid; gap: 1.25rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
 .workshop { padding: 1.4rem 1.5rem 1.5rem; }
 .workshop:nth-child(odd) { transform: rotate(-.8deg); }
 .workshop:nth-child(even) { transform: rotate(.7deg); }
-.workshop__no { font: 400 clamp(1.9rem, 5vw, 2.3rem)/1 var(--font-display); }
-.milonga { margin-top: 1.5rem; padding: 1.6rem 1.75rem 1.8rem; transform: rotate(-.4deg); }
+.workshop__no { font: 700 1rem/1.3 var(--font-label); color: var(--cobalt); }
+.workshop__no span { margin-left: .5rem; font-weight: 500; color: var(--ink); }
+.workshop__title { margin: .35rem 0 .5rem; font: 400 clamp(1.9rem, 5vw, 2.3rem)/1 var(--font-display); text-wrap: balance; }
+.milonga { margin-top: 2.5rem; padding: 1.6rem 1.75rem 1.8rem; transform: rotate(-.4deg); }
 .milonga h3 { margin-bottom: .3rem; font: 400 clamp(2.2rem, 7vw, 3.2rem)/1 var(--font-display); color: var(--emerald); }
 .milonga p { font-weight: 500; font-size: 1.15rem; }
 @media (min-width: 620px) {
   .videos, .workshops { grid-template-columns: 1fr 1fr; }
-}
-@media (min-width: 900px) {
-  .workshops { grid-template-columns: repeat(3, 1fr); }
 }
 
 .prices { padding: 1rem clamp(1rem, 4vw, 2rem); transform: rotate(-.5deg); }
@@ -603,6 +605,7 @@ iframe.video { padding: 0; background: var(--black); }
 .prices tbody th { font: 700 clamp(1.05rem, 3.8vw, 1.3rem)/1.2 var(--font-label); }
 .prices tbody th span { display: block; font-weight: 500; font-size: .85em; opacity: .75; }
 .prices td { font: 400 clamp(1.8rem, 7vw, 2.6rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.prices__note { padding-block: .8rem .4rem; border-top: 2px dashed rgb(0 0 0 / .35); font: 500 1.05rem/1.35 var(--font-label); }
 
 .place__hours { margin-block: 1.1rem 1.5rem; padding-top: 1rem; border-top: 2px dashed rgb(0 0 0 / .35); }
 .place__links { display: flex; flex-wrap: wrap; gap: 1.1rem 1.25rem; }
@@ -785,6 +788,20 @@ iframe.video { padding: 0; background: var(--black); }
 .choice input { accent-color: var(--ink); margin: 0; }
 .choice:has(input:checked) { background: var(--emerald); }
 .choice:has(input:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+
+/* Seminar form: registering as a couple or alone */
+.signup__form:has([name="party"][value="vienas"]:checked) .if-couple { display: none; }
+.signup__form:has([name="party"][value="pora"]:checked) .if-solo { display: none; }
+.person { gap: .9rem; }
+.person legend { margin-bottom: .5rem; font: 400 1.8rem/1 var(--font-display); letter-spacing: .01em; }
+.signup__note {
+  flex-basis: 100%;
+  padding: .75rem 1rem;
+  font: 500 1.05rem/1.35 var(--font-label);
+  background: var(--white);
+  border-left: 6px solid var(--cobalt);
+}
+.signup__both { flex-basis: 100%; }
 
 /* Honeypot: off-screen, not display:none (some bots skip hidden fields) */
 .hp {

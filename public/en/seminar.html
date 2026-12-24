@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "DanceEvent",
     "name": "Intensive tango seminar with Martín Vicente and Ayelén Urrutia",
-    "description": "6 tango workshops taught in English and a Grand Milonga with a performance by the maestros and DJ Maria Okruznova.",
+    "description": "6 tango workshops taught in English (D’Arienzo, Di Sarli, Troilo, Pugliese, milonga and vals) and a Grand Milonga with a performance by the maestros and DJ Maria Okruznova.",
     "url": "https://noriutango.lt/en/seminar",
     "image": "https://noriutango.lt/img/seminaras-share-en.jpg",
     "startDate": "2027-03-13T13:00:00+02:00",
@@ -99,7 +99,7 @@
         "name": "Grand Milonga",
         "price": "20",
         "priceCurrency": "EUR",
-        "url": "https://noriutango.lt/en/seminar#registracija"
+        "url": "https://noriutango.lt/en/seminar#kainos"
       }
     ]
   }
@@ -179,38 +179,59 @@
     </div>
   </section>
 
-  <!-- PROGRAMME: replace each placeholder with the workshop's topic (also in the form below) -->
+  <!-- PROGRAMME: the workshop names are also in the form below, in the emails (worker/index.js) and in the description at the top -->
   <section id="programa" class="section" aria-labelledby="programa-title">
     <div class="wrap">
       <h2 id="programa-title" class="section-title section-title--emerald">Programme</h2>
       <p class="lead">Six workshops over two days, and an evening to try it all out on the dance floor. The workshops are taught in English.</p>
 
-      <ol class="workshops">
-        <li class="workshop paper tear-a">
-          <h3 class="workshop__no">Workshop 1</h3>
-          <p>Topic coming soon</p>
-        </li>
-        <li class="workshop paper tear-b">
-          <h3 class="workshop__no">Workshop 2</h3>
-          <p>Topic coming soon</p>
-        </li>
-        <li class="workshop paper tear-c">
-          <h3 class="workshop__no">Workshop 3</h3>
-          <p>Topic coming soon</p>
-        </li>
-        <li class="workshop paper tear-a">
-          <h3 class="workshop__no">Workshop 4</h3>
-          <p>Topic coming soon</p>
-        </li>
-        <li class="workshop paper tear-b">
-          <h3 class="workshop__no">Workshop 5</h3>
-          <p>Topic coming soon</p>
-        </li>
-        <li class="workshop paper tear-c">
-          <h3 class="workshop__no">Workshop 6</h3>
-          <p>Topic coming soon</p>
-        </li>
-      </ol>
+      <div class="workshop-group">
+        <h3 class="workshop-group__title">Fixed-time orchestras: D’Arienzo – Di Sarli</h3>
+        <p class="workshop-group__words">Clarity · Pulse · Structure · Confidence</p>
+        <ol class="workshops">
+          <li class="workshop paper tear-a">
+            <p class="workshop__no">Workshop 1 <span>Juan D’Arienzo</span></p>
+            <h4 class="workshop__title">The Pulse as the Engine</h4>
+            <p>Organization of the walk, exits, and endings. Learning to decide without hesitation.</p>
+          </li>
+          <li class="workshop paper tear-b">
+            <p class="workshop__no">Workshop 2 <span>Carlos Di Sarli</span></p>
+            <h4 class="workshop__title">The Continuity of the Step</h4>
+            <p>Refinement of the walk. Understanding the elegance and weight of the step. Linking steps without interrupting the energy.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="workshop-group">
+        <h3 class="workshop-group__title">Flexible-time orchestras: Troilo – Pugliese</h3>
+        <p class="workshop-group__words">Phrasing · Pause · Intensity · Emotion</p>
+        <ol class="workshops" start="3">
+          <li class="workshop paper tear-c">
+            <p class="workshop__no">Workshop 3 <span>Aníbal Troilo</span></p>
+            <h4 class="workshop__title">The Conversation</h4>
+            <p>Listening to the phrase. Pauses and silences. Developing sensitivity within the couple. The turn as a dialogue, not as a figure.</p>
+          </li>
+          <li class="workshop paper tear-a">
+            <p class="workshop__no">Workshop 4 <span>Osvaldo Pugliese</span></p>
+            <h4 class="workshop__title">Tension and Pause</h4>
+            <p>Exploring suspension. Understanding the density of movement. Expressive endings.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="workshop-group">
+        <h3 class="workshop-group__title">Milonga &amp; vals</h3>
+        <ol class="workshops" start="5">
+          <li class="workshop paper tear-b">
+            <p class="workshop__no">Workshop 5 <span>Milonga</span></p>
+            <h4 class="workshop__title"><span lang="es">Milonga Vieja Milonga</span></h4>
+            <p>Explore the movements and cadence of the great milonga dancers, understanding the musicality, speed, and energy of the traditional dance floor.</p>
+          </li>
+          <li class="workshop paper tear-c">
+            <p class="workshop__no">Workshop 6 <span>Vals</span></p>
+            <h4 class="workshop__title">Flowing Vals</h4>
+            <p>Circles, turns and shared musicality. Develop lightness, continuity, and musical sensitivity in movement.</p>
+          </li>
+        </ol>
+      </div>
       <div class="milonga scrap scrap--black tear-b">
         <h3>Grand Milonga</h3>
         <p>A performance by the maestros and DJ Maria Okruznova.</p>
@@ -224,7 +245,7 @@
       <h2 id="kainos-title" class="section-title">Prices</h2>
       <div class="prices paper tear-a">
         <table>
-          <caption class="visually-hidden">Seminar prices in euros</caption>
+          <caption class="visually-hidden">Seminar prices in euros, per person</caption>
           <thead>
             <tr><th scope="col"><span class="visually-hidden">What</span></th><th scope="col">Until 31&nbsp;January</th><th scope="col">From 1&nbsp;February</th></tr>
           </thead>
@@ -240,12 +261,13 @@
               <td>€45</td>
             </tr>
             <tr>
-              <th scope="row">Grand Milonga</th>
+              <th scope="row">Grand Milonga <span>Without a pass, pay at the door</span></th>
               <td>€20</td>
               <td>€20</td>
             </tr>
           </tbody>
         </table>
+        <p class="prices__note">Prices are per person.</p>
       </div>
     </div>
   </section>
@@ -273,44 +295,67 @@
       <h2 id="registracija-title" class="section-title section-title--emerald">Register</h2>
       <p class="lead signup__lead">Register here and we’ll email you about confirmation and payment.</p>
 
-      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate data-pick="Pick the full pass, at least one workshop or the milonga.">
+      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate data-pick="Pick the full pass or at least one workshop.">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="event" value="seminar">
 
-        <div class="field">
-          <label for="f-name">Full name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
-        </div>
+        <!-- .if-couple and .if-solo parts show for one of these two answers only (styles.css, site.js) -->
+        <fieldset class="field field--choices">
+          <legend>How are you registering?</legend>
+          <label class="choice"><input type="radio" name="party" value="pora" required checked> As a couple</label>
+          <label class="choice"><input type="radio" name="party" value="vienas" aria-describedby="solo-note"> On my own</label>
+          <p class="signup__note if-solo" id="solo-note">We’ll do our best to match you with a partner.</p>
+        </fieldset>
 
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
-        </div>
+        <fieldset class="field person">
+          <legend>You</legend>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+          </div>
+        </fieldset>
+
+        <fieldset class="field person if-couple">
+          <legend>Your partner</legend>
+          <div class="field">
+            <label for="f-partner-name">Full name</label>
+            <input id="f-partner-name" name="partner-name" type="text" autocomplete="off" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="f-partner-email">Email</label>
+            <input id="f-partner-email" name="partner-email" type="email" autocomplete="off" maxlength="200" required>
+          </div>
+        </fieldset>
+
+        <fieldset class="field field--choices if-solo">
+          <legend>Which role will you dance?</legend>
+          <label class="choice"><input type="radio" name="role" value="vedantis" required> Leader</label>
+          <label class="choice"><input type="radio" name="role" value="sekantis"> Follower</label>
+          <label class="choice"><input type="radio" name="role" value="abi"> Both</label>
+          <label class="choice"><input type="radio" name="role" value="nezinau"> Not sure yet</label>
+        </fieldset>
 
         <!-- data-set: the pass includes everything, so ticking it clears the separate choices, and the other way round -->
         <fieldset class="field field--choices">
           <legend>What will you come to? <span class="optional">(pick as many as you like)</span></legend>
+          <p class="signup__both if-couple">Your choice applies to both of you. Prices are per person.</p>
           <div class="class-day class-day--full">
             <p class="class-day__name" id="g-pass">Everything: 6 workshops and the Grand Milonga</p>
             <label class="choice"><input type="checkbox" name="class" value="pasas" data-set="pass" aria-describedby="g-pass"> Full pass</label>
           </div>
           <div class="class-day class-day--full">
             <p class="class-day__name" id="g-single">Or separately</p>
-            <label class="choice"><input type="checkbox" name="class" value="p1" data-set="single" aria-describedby="g-single"> Workshop 1</label>
-            <label class="choice"><input type="checkbox" name="class" value="p2" data-set="single" aria-describedby="g-single"> Workshop 2</label>
-            <label class="choice"><input type="checkbox" name="class" value="p3" data-set="single" aria-describedby="g-single"> Workshop 3</label>
-            <label class="choice"><input type="checkbox" name="class" value="p4" data-set="single" aria-describedby="g-single"> Workshop 4</label>
-            <label class="choice"><input type="checkbox" name="class" value="p5" data-set="single" aria-describedby="g-single"> Workshop 5</label>
-            <label class="choice"><input type="checkbox" name="class" value="p6" data-set="single" aria-describedby="g-single"> Workshop 6</label>
+            <label class="choice"><input type="checkbox" name="class" value="p1" data-set="single" aria-describedby="g-single"> Workshop 1: D’Arienzo</label>
+            <label class="choice"><input type="checkbox" name="class" value="p2" data-set="single" aria-describedby="g-single"> Workshop 2: Di Sarli</label>
+            <label class="choice"><input type="checkbox" name="class" value="p3" data-set="single" aria-describedby="g-single"> Workshop 3: Troilo</label>
+            <label class="choice"><input type="checkbox" name="class" value="p4" data-set="single" aria-describedby="g-single"> Workshop 4: Pugliese</label>
+            <label class="choice"><input type="checkbox" name="class" value="p5" data-set="single" aria-describedby="g-single"> Workshop 5: Milonga Vieja Milonga</label>
+            <label class="choice"><input type="checkbox" name="class" value="p6" data-set="single" aria-describedby="g-single"> Workshop 6: Flowing Vals</label>
           </div>
-        </fieldset>
-
-        <fieldset class="field field--choices">
-          <legend>Which role will you dance?</legend>
-          <label class="choice"><input type="radio" name="role" value="vedantis" required> Leader</label>
-          <label class="choice"><input type="radio" name="role" value="sekantis"> Follower</label>
-          <label class="choice"><input type="radio" name="role" value="abi"> Both</label>
-          <label class="choice"><input type="radio" name="role" value="nezinau"> Not sure yet</label>
         </fieldset>
 
         <div class="field">
@@ -327,7 +372,7 @@
         <!-- Cloudflare Turnstile (site key is public by design; the secret lives in Cloudflare). -->
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGsJIwc6fnLdJMI4" data-theme="light" data-language="en"></div>
 
-        <p class="signup__privacy">We’ll only use your details to contact you about the seminar, and we won’t share them with anyone.</p>
+        <p class="signup__privacy">We’ll only use these details to contact you about the seminar, and we won’t share them with anyone.</p>
 
         <button class="btn" type="submit">Send <span aria-hidden="true">→</span></button>
         <p class="signup__status" role="status" aria-live="polite"></p>

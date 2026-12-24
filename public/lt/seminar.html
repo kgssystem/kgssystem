@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "DanceEvent",
     "name": "Intensyvus tango seminaras: Martín Vicente ir Ayelén Urrutia",
-    "description": "6 tango pamokos anglų kalba ir didžioji milonga su maestrų pasirodymu ir DJ Maria Okruznova.",
+    "description": "6 tango pamokos anglų kalba (D’Arienzo, Di Sarli, Troilo, Pugliese, milonga ir valsas) ir didžioji milonga su maestrų pasirodymu ir DJ Maria Okruznova.",
     "url": "https://noriutango.lt/lt/seminar",
     "image": "https://noriutango.lt/img/seminaras-dalinimuisi.jpg",
     "startDate": "2027-03-13T13:00:00+02:00",
@@ -99,7 +99,7 @@
         "name": "Didžioji milonga",
         "price": "20",
         "priceCurrency": "EUR",
-        "url": "https://noriutango.lt/lt/seminar#registracija"
+        "url": "https://noriutango.lt/lt/seminar#kainos"
       }
     ]
   }
@@ -179,38 +179,59 @@
     </div>
   </section>
 
-  <!-- PROGRAMME: replace each placeholder with the workshop's topic (also in the form below) -->
+  <!-- PROGRAMME: the workshop names are also in the form below, in the emails (worker/index.js) and in the description at the top -->
   <section id="programa" class="section" aria-labelledby="programa-title">
     <div class="wrap">
       <h2 id="programa-title" class="section-title section-title--emerald">Programa</h2>
       <p class="lead">Šešios pamokos per dvi dienas ir vakaras, kai viską išbandysi šokių aikštelėje. Pamokos vedamos anglų kalba.</p>
 
-      <ol class="workshops">
-        <li class="workshop paper tear-a">
-          <h3 class="workshop__no">1 pamoka</h3>
-          <p>Tema netrukus</p>
-        </li>
-        <li class="workshop paper tear-b">
-          <h3 class="workshop__no">2 pamoka</h3>
-          <p>Tema netrukus</p>
-        </li>
-        <li class="workshop paper tear-c">
-          <h3 class="workshop__no">3 pamoka</h3>
-          <p>Tema netrukus</p>
-        </li>
-        <li class="workshop paper tear-a">
-          <h3 class="workshop__no">4 pamoka</h3>
-          <p>Tema netrukus</p>
-        </li>
-        <li class="workshop paper tear-b">
-          <h3 class="workshop__no">5 pamoka</h3>
-          <p>Tema netrukus</p>
-        </li>
-        <li class="workshop paper tear-c">
-          <h3 class="workshop__no">6 pamoka</h3>
-          <p>Tema netrukus</p>
-        </li>
-      </ol>
+      <div class="workshop-group">
+        <h3 class="workshop-group__title">Pastovaus tempo orkestrai: D’Arienzo – Di Sarli</h3>
+        <p class="workshop-group__words">Aiškumas · Pulsas · Struktūra · Pasitikėjimas</p>
+        <ol class="workshops">
+          <li class="workshop paper tear-a">
+            <p class="workshop__no">1 pamoka <span>Juan D’Arienzo</span></p>
+            <h4 class="workshop__title">Pulsas kaip variklis</h4>
+            <p>Kaip organizuoti ėjimą, išėjimus ir pabaigas. Mokysimės apsispręsti nedvejodami.</p>
+          </li>
+          <li class="workshop paper tear-b">
+            <p class="workshop__no">2 pamoka <span>Carlos Di Sarli</span></p>
+            <h4 class="workshop__title">Žingsnio tęstinumas</h4>
+            <p>Tobulinsime ėjimą. Pajusime žingsnio eleganciją ir svorį. Jungsime žingsnius nenutraukdami energijos.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="workshop-group">
+        <h3 class="workshop-group__title">Laisvo tempo orkestrai: Troilo – Pugliese</h3>
+        <p class="workshop-group__words">Frazavimas · Pauzė · Intensyvumas · Emocija</p>
+        <ol class="workshops" start="3">
+          <li class="workshop paper tear-c">
+            <p class="workshop__no">3 pamoka <span>Aníbal Troilo</span></p>
+            <h4 class="workshop__title">Pokalbis</h4>
+            <p>Klausysimės frazės, pauzių ir tylos. Ugdysime jautrumą poroje. Posūkis kaip dialogas, o ne kaip figūra.</p>
+          </li>
+          <li class="workshop paper tear-a">
+            <p class="workshop__no">4 pamoka <span>Osvaldo Pugliese</span></p>
+            <h4 class="workshop__title">Įtampa ir pauzė</h4>
+            <p>Tyrinėsime sulaikytą judesį ir jo tankį. Ieškosime išraiškingų pabaigų.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="workshop-group">
+        <h3 class="workshop-group__title">Milonga ir valsas</h3>
+        <ol class="workshops" start="5">
+          <li class="workshop paper tear-b">
+            <p class="workshop__no">5 pamoka <span>Milonga</span></p>
+            <h4 class="workshop__title"><span lang="es">Milonga Vieja Milonga</span></h4>
+            <p>Tyrinėsime didžiųjų milongos šokėjų judesius ir kadenciją, gilinsimės į tradicinės šokių aikštelės muzikalumą, greitį ir energiją.</p>
+          </li>
+          <li class="workshop paper tear-c">
+            <p class="workshop__no">6 pamoka <span>Valsas</span></p>
+            <h4 class="workshop__title">Tekantis valsas</h4>
+            <p>Ratai, posūkiai ir bendras muzikalumas. Ugdysime judesio lengvumą, tęstinumą ir muzikinį jautrumą.</p>
+          </li>
+        </ol>
+      </div>
       <div class="milonga scrap scrap--black tear-b">
         <h3>Didžioji milonga</h3>
         <p>Maestrų pasirodymas ir DJ Maria Okruznova.</p>
@@ -224,7 +245,7 @@
       <h2 id="kainos-title" class="section-title">Kainos</h2>
       <div class="prices paper tear-a">
         <table>
-          <caption class="visually-hidden">Seminaro kainos eurais</caption>
+          <caption class="visually-hidden">Seminaro kainos eurais vienam žmogui</caption>
           <thead>
             <tr><th scope="col"><span class="visually-hidden">Kas</span></th><th scope="col">Iki sausio&nbsp;31&nbsp;d.</th><th scope="col">Nuo vasario&nbsp;1&nbsp;d.</th></tr>
           </thead>
@@ -240,12 +261,13 @@
               <td>€45</td>
             </tr>
             <tr>
-              <th scope="row">Didžioji milonga</th>
+              <th scope="row">Didžioji milonga <span>Be paso mokama vietoje</span></th>
               <td>€20</td>
               <td>€20</td>
             </tr>
           </tbody>
         </table>
+        <p class="prices__note">Kainos nurodytos vienam žmogui.</p>
       </div>
     </div>
   </section>
@@ -273,44 +295,67 @@
       <h2 id="registracija-title" class="section-title section-title--emerald">Registracija</h2>
       <p class="lead signup__lead">Užsiregistruok, ir parašysime tau el. paštu dėl patvirtinimo ir apmokėjimo.</p>
 
-      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate data-pick="Pasirink savaitgalio pasą, bent vieną pamoką arba milongą.">
+      <form class="signup__form paper tear-a" action="/api/signup" method="post" novalidate data-pick="Pasirink savaitgalio pasą arba bent vieną pamoką.">
         <input type="hidden" name="lang" value="lt">
         <input type="hidden" name="event" value="seminar">
 
-        <div class="field">
-          <label for="f-name">Vardas ir pavardė</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
-        </div>
+        <!-- .if-couple and .if-solo parts show for one of these two answers only (styles.css, site.js) -->
+        <fieldset class="field field--choices">
+          <legend>Kaip registruojiesi?</legend>
+          <label class="choice"><input type="radio" name="party" value="pora" required checked> Su pora</label>
+          <label class="choice"><input type="radio" name="party" value="vienas" aria-describedby="solo-note"> Be poros</label>
+          <p class="signup__note if-solo" id="solo-note">Pasistengsime surasti tau porą.</p>
+        </fieldset>
 
-        <div class="field">
-          <label for="f-email">El. paštas</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
-        </div>
+        <fieldset class="field person">
+          <legend>Tu</legend>
+          <div class="field">
+            <label for="f-name">Vardas ir pavardė</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="f-email">El. paštas</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+          </div>
+        </fieldset>
+
+        <fieldset class="field person if-couple">
+          <legend>Tavo pora</legend>
+          <div class="field">
+            <label for="f-partner-name">Vardas ir pavardė</label>
+            <input id="f-partner-name" name="partner-name" type="text" autocomplete="off" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="f-partner-email">El. paštas</label>
+            <input id="f-partner-email" name="partner-email" type="email" autocomplete="off" maxlength="200" required>
+          </div>
+        </fieldset>
+
+        <fieldset class="field field--choices if-solo">
+          <legend>Kuria role šoksi?</legend>
+          <label class="choice"><input type="radio" name="role" value="vedantis" required> Vedantis</label>
+          <label class="choice"><input type="radio" name="role" value="sekantis"> Sekantis</label>
+          <label class="choice"><input type="radio" name="role" value="abi"> Abi</label>
+          <label class="choice"><input type="radio" name="role" value="nezinau"> Dar nežinau</label>
+        </fieldset>
 
         <!-- data-set: the pass includes everything, so ticking it clears the separate choices, and the other way round -->
         <fieldset class="field field--choices">
           <legend>Kur dalyvausi? <span class="optional">(gali rinktis kelis)</span></legend>
+          <p class="signup__both if-couple">Pasirinkimas galios jums abiem. Kainos nurodytos vienam žmogui.</p>
           <div class="class-day class-day--full">
             <p class="class-day__name" id="g-pass">Viskas kartu: 6 pamokos ir didžioji milonga</p>
             <label class="choice"><input type="checkbox" name="class" value="pasas" data-set="pass" aria-describedby="g-pass"> Savaitgalio pasas</label>
           </div>
           <div class="class-day class-day--full">
             <p class="class-day__name" id="g-single">Arba atskirai</p>
-            <label class="choice"><input type="checkbox" name="class" value="p1" data-set="single" aria-describedby="g-single"> 1 pamoka</label>
-            <label class="choice"><input type="checkbox" name="class" value="p2" data-set="single" aria-describedby="g-single"> 2 pamoka</label>
-            <label class="choice"><input type="checkbox" name="class" value="p3" data-set="single" aria-describedby="g-single"> 3 pamoka</label>
-            <label class="choice"><input type="checkbox" name="class" value="p4" data-set="single" aria-describedby="g-single"> 4 pamoka</label>
-            <label class="choice"><input type="checkbox" name="class" value="p5" data-set="single" aria-describedby="g-single"> 5 pamoka</label>
-            <label class="choice"><input type="checkbox" name="class" value="p6" data-set="single" aria-describedby="g-single"> 6 pamoka</label>
+            <label class="choice"><input type="checkbox" name="class" value="p1" data-set="single" aria-describedby="g-single"> 1 pamoka: D’Arienzo</label>
+            <label class="choice"><input type="checkbox" name="class" value="p2" data-set="single" aria-describedby="g-single"> 2 pamoka: Di Sarli</label>
+            <label class="choice"><input type="checkbox" name="class" value="p3" data-set="single" aria-describedby="g-single"> 3 pamoka: Troilo</label>
+            <label class="choice"><input type="checkbox" name="class" value="p4" data-set="single" aria-describedby="g-single"> 4 pamoka: Pugliese</label>
+            <label class="choice"><input type="checkbox" name="class" value="p5" data-set="single" aria-describedby="g-single"> 5 pamoka: Milonga Vieja Milonga</label>
+            <label class="choice"><input type="checkbox" name="class" value="p6" data-set="single" aria-describedby="g-single"> 6 pamoka: Tekantis valsas</label>
           </div>
-        </fieldset>
-
-        <fieldset class="field field--choices">
-          <legend>Kuria role šoksi?</legend>
-          <label class="choice"><input type="radio" name="role" value="vedantis" required> Vedantis</label>
-          <label class="choice"><input type="radio" name="role" value="sekantis"> Sekantis</label>
-          <label class="choice"><input type="radio" name="role" value="abi"> Abi</label>
-          <label class="choice"><input type="radio" name="role" value="nezinau"> Dar nežinau</label>
         </fieldset>
 
         <div class="field">
@@ -327,7 +372,7 @@
         <!-- Cloudflare Turnstile (site key is public by design; the secret lives in Cloudflare). -->
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGsJIwc6fnLdJMI4" data-theme="light" data-language="lt"></div>
 
-        <p class="signup__privacy">Tavo duomenis naudosime tik tam, kad susisiektume dėl seminaro, ir niekam neperduosime.</p>
+        <p class="signup__privacy">Šiuos duomenis naudosime tik tam, kad susisiektume dėl seminaro, ir niekam neperduosime.</p>
 
         <button class="btn" type="submit">Siųsti <span aria-hidden="true">→</span></button>
         <p class="signup__status" role="status" aria-live="polite"></p>

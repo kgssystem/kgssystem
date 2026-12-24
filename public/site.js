@@ -76,7 +76,7 @@ document.querySelectorAll("a[data-video]").forEach(function (link) {
   }
 
   // Several boxes can be ticked, but not from different sets (data-set): "not sure yet" stands alone,
-  // and a full pass replaces the separate workshops and milonga.
+  // and a full pass replaces the separate workshops.
   // Checkbox groups have no built-in "at least one" rule, so the first box carries the error.
   var classes = Array.from(form.querySelectorAll('[name="class"]'));
   classes.forEach(function (box) {
@@ -94,6 +94,21 @@ document.querySelectorAll("a[data-video]").forEach(function (link) {
     var none = !classes.some(function (box) { return box.checked; });
     classes[0].setCustomValidity(none ? form.dataset.pick : "");
     if (none) classes[0].setAttribute("aria-invalid", "true");
+  }
+
+  // Seminar form: the partner's fields are only for couples and the role only for people coming alone.
+  // styles.css hides the other part; disabling it too keeps it out of the checks and the submission.
+  var parties = Array.from(form.querySelectorAll('[name="party"]'));
+  function syncParty() {
+    var alone = parties.some(function (radio) { return radio.checked && radio.value === "vienas"; });
+    form.querySelectorAll("fieldset.if-couple").forEach(function (set) { set.disabled = alone; });
+    form.querySelectorAll("fieldset.if-solo").forEach(function (set) { set.disabled = !alone; });
+  }
+  if (parties.length) {
+    parties.forEach(function (radio) { radio.addEventListener("change", syncParty); });
+    form.addEventListener("reset", function () { setTimeout(syncParty); });
+    window.addEventListener("pageshow", syncParty); // the browser may restore an earlier answer
+    syncParty();
   }
 
   form.addEventListener("submit", function (event) {
