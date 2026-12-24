@@ -60,9 +60,9 @@ The old GitHub Pages copy has been retired: its workflow is deleted and Pages is
 ## Everyday use
 
 - **Change the site:** edit files in `public/` (text changes go in both `lt.html` and `en.html`), then run `npm run deploy`.
-- **Prices, teachers, dates or times:** these appear in the page text, the FAQ and the `application/ld+json` block at the top of `lt.html` and `en.html`, which search engines and AI assistants read. Change them in all of those places. The seminar pages have the same kind of block.
+- **Prices, teachers, dates or times:** these appear in the page text, the FAQ and the `application/ld+json` block at the top of `lt.html` and `en.html`, which search engines and AI assistants read. Change them in all of those places. The seminar pages have the same kind of block, and their form shows prices too: the early price in the text and the price from 1 February in `data-later`.
 - **New page:** add it to `public/sitemap.xml`. `public/robots.txt` tells crawlers where the sitemap is.
-- **Seminar topics:** they appear in the programme, the registration form and the `application/ld+json` description in both seminar pages, and in the `SEMINAR` list in `worker/index.js` (used in the emails). Change them in all of those places.
+- **Seminar topics and times:** topics appear in the programme, the registration form and the `application/ld+json` description in both seminar pages, and in the `SEMINAR` list in `worker/index.js` (used in the emails). Times are in the programme, the schedule under "When & where" and the same `ld+json` block. Change them in all of those places.
 - **After the seminar:** delete the block marked `SEMINAR BANNER` in `lt.html` and `en.html`, and the two seminar pages from `public/sitemap.xml`.
 - **Test locally:**
 

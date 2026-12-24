@@ -27,6 +27,11 @@ document.querySelectorAll("a[data-video]").forEach(function (link) {
   });
 });
 
+/* Prices that change on a set date (the seminar form's early prices). */
+document.querySelectorAll("[data-later]").forEach(function (price) {
+  if (Date.now() >= Date.parse(price.dataset.laterFrom)) price.textContent = price.dataset.later;
+});
+
 /* Signup form: load Turnstile only when the form is near, then submit without leaving the page.
    Without JavaScript the form still posts normally and the server answers with a page. */
 (function () {
