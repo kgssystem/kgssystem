@@ -578,23 +578,21 @@ iframe.video { padding: 0; background: var(--black); }
 .video:hover .video__play { transform: scale(1.1); }
 .videos__note { margin-top: .75rem; font-size: .9rem; opacity: .75; }
 
-.workshop-group { margin-top: 2.5rem; }
-.workshop-group__title { font: 400 clamp(1.8rem, 5vw, 2.4rem)/1.05 var(--font-display); text-wrap: balance; }
-.workshop-group__words { margin-top: .3rem; font: 500 1.1rem/1.4 var(--font-label); color: var(--cobalt); }
-.workshops { display: grid; gap: 1.25rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
-.workshop { padding: 1.4rem 1.5rem 1.5rem; }
-.workshop:nth-child(odd) { transform: rotate(-.8deg); }
-.workshop:nth-child(even) { transform: rotate(.7deg); }
-.workshop__no { font: 700 1rem/1.3 var(--font-label); color: var(--cobalt); }
-.workshop__no span { margin-left: .5rem; font-weight: 500; color: var(--ink); }
-.workshop__title { margin: .35rem 0 .5rem; font: 400 clamp(1.9rem, 5vw, 2.3rem)/1 var(--font-display); text-wrap: balance; }
-.workshop__time { margin-bottom: .5rem; font: 700 1.1rem/1.3 var(--font-label); }
+.programme { margin-top: 2.25rem; padding: .5rem clamp(1.25rem, 4vw, 2.75rem); }
+.theme { display: grid; gap: 1.4rem 2.5rem; padding-block: 1.75rem; }
+.theme + .theme { border-top: 2px dashed rgb(0 0 0 / .35); }
+.theme__title { font: 400 clamp(2.1rem, 5vw, 2.3rem)/1.05 var(--font-display); text-wrap: balance; }
+.theme__words { margin-top: .4rem; font: 500 1rem/1.5 var(--font-label); opacity: .75; }
+.workshops { display: grid; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
+.workshop__when { font: 700 .95rem/1.3 var(--font-label); color: var(--cobalt); }
+.workshop__title { margin: .2rem 0 .3rem; font: 400 clamp(1.55rem, 4vw, 1.8rem)/1.05 var(--font-display); }
+@media (min-width: 760px) { .theme { grid-template-columns: 1fr 2fr; } }
 .milonga { margin-top: 2.5rem; padding: 1.6rem 1.75rem 1.8rem; transform: rotate(-.4deg); }
 .milonga h3 { margin-bottom: .3rem; font: 400 clamp(2.2rem, 7vw, 3.2rem)/1 var(--font-display); color: var(--emerald); }
 .milonga p { font-weight: 500; font-size: 1.15rem; }
 .milonga .milonga__time { margin-bottom: .3rem; font-weight: 700; font-size: 1.4rem; }
 @media (min-width: 620px) {
-  .videos, .workshops { grid-template-columns: 1fr 1fr; }
+  .videos { grid-template-columns: 1fr 1fr; }
 }
 
 .prices { padding: 1rem clamp(1rem, 4vw, 2rem); transform: rotate(-.5deg); }
